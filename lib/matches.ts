@@ -5,17 +5,17 @@
 
 import { Match, MatchesResponse } from './types';
 
-const API_BASE_URL = 'https://streamed.pk/api';
+const API_BASE_URL = '/api'; // Call local Next.js routes instead of external API
 const MAX_RETRIES = 5;
 const RETRY_DELAY = 1000;
-const API_TIMEOUT = 10000;
+const API_TIMEOUT = 120000; // 2 minutes
 
 /**
  * Fetch all football matches from the API
  */
 export async function getFootballMatches(): Promise<MatchesResponse> {
   const url = `${API_BASE_URL}/matches/football`;
-
+  console.log(url);
   for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
     try {
       const response = await fetchWithTimeout(url, API_TIMEOUT);

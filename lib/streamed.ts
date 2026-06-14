@@ -7,7 +7,7 @@ import { Stream, FetchStreamResult } from './types';
 
 const MAX_RETRIES = 5;
 const RETRY_DELAY = 1000;
-const API_TIMEOUT = 10000;
+const API_TIMEOUT = 120000;
 
 type ApiResponse = Stream[] | { [key: string]: Stream[] };
 
@@ -28,7 +28,9 @@ export async function getStream(
     };
   }
 
-  const url = `https://streamed.pk/api/stream/${streamSource}/${matchId}`;
+  // Call your Next.js backend route instead of external API directly
+  // This avoids CORS issues and works with Vercel + Cloudflare
+  const url = `/api/streams/${streamSource}/${matchId}`;
 
   for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
     try {

@@ -7,6 +7,7 @@
 
 import { Match } from '@/lib/types';
 import Link from 'next/link';
+import Image from 'next/image';
 
 interface MatchCardProps {
   match: Match;
@@ -28,10 +29,12 @@ export const MatchCard = ({ match, isLive }: MatchCardProps) => {
     <div className="relative h-full flex flex-col group cursor-pointer">
       {/* Poster Image Container */}
       <div className="relative h-48 bg-dark-800 overflow-hidden rounded-t-xl">
-        <img
+        <Image
           src="/card.png"
           alt={match.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover group-hover:scale-105 transition-transform duration-300"
         />
 
         {/* Overlay */}

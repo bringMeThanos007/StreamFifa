@@ -1,17 +1,21 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     // Use environment variable - set in Vercel settings
     const apiUrl = process.env.STREAM_API_URL || 'https://streamed.pk';
     const url = `${apiUrl}/api/matches/football`;
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 120000);
+
     const response = await fetch(url, {
-      timeout: 120000, // 2 minutes
+      signal: controller.signal,
       headers: {
         'User-Agent': 'StreamFifa-App/1.0',
       },
     });
+    clearTimeout(timeoutId);
 
     if (!response.ok) {
       return NextResponse.json(

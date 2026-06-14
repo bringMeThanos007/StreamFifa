@@ -30,7 +30,7 @@ export async function getStream(
 
   // Call your Next.js backend route instead of external API directly
   // This avoids CORS issues and works with Vercel + Cloudflare
-  const url = `/api/streams/${streamSource}/${matchId}`;
+  const url = `/api/stream/${streamSource}/${matchId}`;
 
   for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
     try {

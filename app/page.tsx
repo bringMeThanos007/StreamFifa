@@ -49,13 +49,13 @@ export default function Home() {
 
   const isMatchLive = (matchDate: number): boolean => {
     const now = Date.now();
-    return now >= matchDate;
+    return now >= matchDate - 10 * 60 * 1000;
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-dark-950 relative overflow-hidden">
       {/* Background Image with Full Opacity */}
-      <div 
+      <div
         className="fixed inset-0 bg-cover bg-center opacity-100 pointer-events-none"
         style={{
           backgroundImage: 'url("/background.jpg")'
